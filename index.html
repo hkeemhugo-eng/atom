@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأفكار القديمة للمادة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, scholarly, like opening an old textbook
+   IDEA: a page from the book shown in the video, framed by a Greek key border
+   PICTURE: the video itself, large, at the top
+   COLOUR and TYPE: parchment + ink brown + deep red; Aref Ruqaa titles, Amiri body
+   LAYOUT: one centered column: title, video, short note */
+:root{color-scheme:light dark;--bg:light-dark(#f3e7cd,#1d150e);--ink:light-dark(#2e1f12,#efe3c8);--red:light-dark(#8c2a18,#e0896f);--soft:light-dark(#7b5b3c,#c9b08a);--card:light-dark(#fbf3df,#2a2016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 'Amiri',serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,4vw,48px) max(4vw,14px)}
+.key{height:18px;background:
+  repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 18px),
+  linear-gradient(var(--ink),var(--ink)) top/100% 3px no-repeat,
+  linear-gradient(var(--ink),var(--ink)) bottom/100% 3px no-repeat;opacity:.75}
+.meander{display:block;width:100%;height:22px;color:var(--ink);opacity:.8}
+h1{font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--red);text-align:center;font-size:clamp(34px,7vw,56px);line-height:1.2;margin:14px 0 2px;text-wrap:balance}
+.sub{text-align:center;color:var(--soft);font-size:clamp(16px,2.6vw,20px);margin:0 0 18px}
+.frame{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:10px;box-shadow:0 0 0 5px var(--bg),0 0 0 7px color-mix(in srgb,var(--ink) 55%,transparent),0 14px 30px rgba(0,0,0,.25)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:3px}
+.note{text-align:center;margin:22px 0 8px;font-size:clamp(16px,2.4vw,19px)}
+.names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:6px 0 18px;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:22px}
+.names span{white-space:nowrap}
+.sci{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 34px;margin:8px 0 24px}
+.sci figure{margin:0;text-align:center;width:150px}
+.sci img{width:116px;height:116px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--ink);display:block;margin:0 auto}
+.sci figcaption{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:24px;margin-top:10px;line-height:1.3}
+.sci small{display:block;font-family:'Amiri',serif;font-weight:400;font-size:15px;color:var(--soft)}
+.by{text-align:center;color:var(--soft);font-size:16px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="meander" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="mk" width="24" height="22" patternUnits="userSpaceOnUse"><path d="M0 20 H20 V4 H6 V14 H14 V9" fill="none" stroke="currentColor" stroke-width="2.2"/></pattern></defs><rect width="240" height="22" fill="url(#mk)"/></svg>
+  <h1>الأفكار القديمة للمادة</h1>
+  <p class="sub">كيمياء ١ — الفصل الأول: تركيب الذرة</p>
+  <div class="frame">
+    <video src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  </div>
+  <p class="note">رحلة فكرة الذرة عبر التاريخ</p>
+  <div class="sci">
+    <figure><img src="democritus.svg" alt="ديموقريطس"><figcaption>ديموقريطس<small>(٤٦٠ – ٣٧٠ ق.م)</small></figcaption></figure>
+    <figure><img src="aristotle.svg" alt="أرسطو"><figcaption>أرسطو<small>(٣٨٤ – ٣٢٢ ق.م)</small></figcaption></figure>
+    <figure><img src="dalton.svg" alt="جون دالتون"><figcaption>جون دالتون<small>(١٧٦٦ – ١٨٤٤ م)</small></figcaption></figure>
+  </div>
+  <svg class="meander" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true"><rect width="240" height="22" fill="url(#mk)"/></svg>
+  <p class="by">إعداد الطالب: عبدالحكيم العبدالكريم — الصف الأول الثانوي (١/٦)</p>
+</div>
+</body>
+</html>
