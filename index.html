@@ -4,55 +4,237 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأفكار القديمة للمادة</title>
+<meta name="description" content="فيديو تعليمي: رحلة فكرة الذرة من ديموقريطس وأرسطو إلى دالتون">
+<meta property="og:title" content="الأفكار القديمة للمادة">
+<meta property="og:image" content="poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, scholarly, like opening an old textbook
-   IDEA: a page from the book shown in the video, framed by a Greek key border
-   PICTURE: the video itself, large, at the top
-   COLOUR and TYPE: parchment + ink brown + deep red; Aref Ruqaa titles, Amiri body
-   LAYOUT: one centered column: title, video, short note */
-:root{color-scheme:light dark;--bg:light-dark(#f3e7cd,#1d150e);--ink:light-dark(#2e1f12,#efe3c8);--red:light-dark(#8c2a18,#e0896f);--soft:light-dark(#7b5b3c,#c9b08a);--card:light-dark(#fbf3df,#2a2016)}
+   IDEA: a temple page: pediment with a slowly orbiting atom, the video as the altar, three scientists as medallions on a timeline
+   COLOUR and TYPE: parchment + ink brown + deep red + a touch of gold; Aref Ruqaa titles, Amiri body, Reem Kufi labels
+   MOTION: slow and few — atom orbits, gentle fade-up on scroll, medallions lift on touch; all off with reduced motion */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f1e4c6,#1b140d);
+  --bg2:light-dark(#e8d6b0,#251b12);
+  --ink:light-dark(#2e1f12,#efe3c8);
+  --red:light-dark(#8c2a18,#e58b6f);
+  --gold:light-dark(#a87a2a,#d9b065);
+  --soft:light-dark(#76573a,#c4ab86);
+  --card:light-dark(#fbf4e2,#2a2017);
+  --line:color-mix(in srgb,var(--ink) 55%,transparent);
+}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 'Amiri',serif;overflow-x:clip}
-.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,4vw,48px) max(4vw,14px)}
-.key{height:18px;background:
-  repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 18px),
-  linear-gradient(var(--ink),var(--ink)) top/100% 3px no-repeat,
-  linear-gradient(var(--ink),var(--ink)) bottom/100% 3px no-repeat;opacity:.75}
-.meander{display:block;width:100%;height:22px;color:var(--ink);opacity:.8}
-h1{font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--red);text-align:center;font-size:clamp(34px,7vw,56px);line-height:1.2;margin:14px 0 2px;text-wrap:balance}
-.sub{text-align:center;color:var(--soft);font-size:clamp(16px,2.6vw,20px);margin:0 0 18px}
-.frame{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:10px;box-shadow:0 0 0 5px var(--bg),0 0 0 7px color-mix(in srgb,var(--ink) 55%,transparent),0 14px 30px rgba(0,0,0,.25)}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font:19px/1.8 'Amiri',serif;overflow-x:clip;
+  background:
+    radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),
+    radial-gradient(ellipse at 50% 120%,var(--bg2),transparent 65%),
+    var(--bg);
+  min-height:100vh;
+}
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){body::before{mix-blend-mode:screen;opacity:.08}}
+
+.page{position:relative;max-width:1000px;margin:0 auto;padding:clamp(14px,3vw,34px) max(4vw,14px) 40px}
+.sheet{position:relative;background:color-mix(in srgb,var(--card) 70%,transparent);border:2px solid var(--ink);border-radius:4px;
+  padding:clamp(14px,3vw,34px) clamp(12px,3.4vw,40px) 30px;
+  box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--line),0 24px 50px -20px rgba(40,20,5,.45)}
+
+/* Greek key band */
+.meander{display:block;width:100%;height:20px;color:var(--ink);opacity:.82}
+.meander.flip{transform:scaleY(-1)}
+
+/* pediment header */
+.ped{display:block;width:min(560px,100%);height:auto;margin:6px auto 0;color:var(--ink);overflow:visible}
+.ped .nuc{transform-origin:280px 104px;animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08)}}
+
+.eyebrow{display:block;text-align:center;font-family:'Reem Kufi',sans-serif;font-weight:500;letter-spacing:.04em;color:var(--gold);font-size:clamp(14px,2.2vw,16px);margin-top:4px}
+h1{font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--red);text-align:center;font-size:clamp(38px,8vw,66px);line-height:1.15;margin:4px 0 0;text-wrap:balance;
+  text-shadow:0 2px 0 color-mix(in srgb,var(--gold) 35%,transparent)}
+.sub{text-align:center;color:var(--soft);font-size:clamp(16px,2.6vw,20px);margin:4px 0 22px}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:0 auto 22px;max-width:420px}
+.rule::before,.rule::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+.rule svg{width:20px;height:20px;flex:none}
+
+/* video */
+.stage{position:relative;padding:0 clamp(0px,3.5vw,46px)}
+.col{position:absolute;top:-6px;bottom:-6px;width:clamp(0px,3vw,34px);display:none}
+@media (min-width:700px){.col{display:block}}
+.col.r{right:0}.col.l{left:0}
+.col svg{width:100%;height:100%;display:block;color:var(--ink)}
+.frame{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:9px;
+  box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--line),0 18px 36px -12px rgba(30,15,5,.5)}
+.frame::after{content:"";position:absolute;inset:-14px;border-radius:12px;pointer-events:none;
+  box-shadow:0 0 40px 2px color-mix(in srgb,var(--gold) 35%,transparent);opacity:0;transition:opacity .8s}
+.frame.playing::after{opacity:1}
 video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:3px}
-.note{text-align:center;margin:22px 0 8px;font-size:clamp(16px,2.4vw,19px)}
-.names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:6px 0 18px;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:22px}
-.names span{white-space:nowrap}
-.sci{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 34px;margin:8px 0 24px}
-.sci figure{margin:0;text-align:center;width:150px}
-.sci img{width:116px;height:116px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--ink);display:block;margin:0 auto}
-.sci figcaption{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:24px;margin-top:10px;line-height:1.3}
-.sci small{display:block;font-family:'Amiri',serif;font-weight:400;font-size:15px;color:var(--soft)}
-.by{text-align:center;color:var(--soft);font-size:16px;margin-top:8px}
+.hint{text-align:center;color:var(--soft);font-size:15px;margin:14px 0 0;font-family:'Reem Kufi',sans-serif}
+.hint b{color:var(--red);font-weight:700}
+
+/* section titles */
+h2{font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--ink);text-align:center;font-size:clamp(28px,5vw,38px);margin:40px 0 4px}
+h2 + .sub{margin-bottom:26px}
+
+/* timeline of scientists */
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tl::before{content:"";position:absolute;top:66px;right:12%;left:12%;height:2px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);opacity:.5}
+@media (max-width:720px){.tl{grid-template-columns:1fr;gap:22px}.tl::before{display:none}}
+.card{position:relative;text-align:center;padding:0 6px 16px}
+.medal{position:relative;width:132px;height:132px;margin:0 auto;border-radius:50%;background:#fff;
+  border:3px solid var(--ink);box-shadow:0 0 0 5px var(--card),0 0 0 7px var(--ink),0 12px 22px -8px rgba(30,15,5,.45);
+  overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.medal img{width:100%;height:100%;display:block}
+.card:hover .medal,.card:focus-within .medal{transform:translateY(-6px) rotate(-2deg);
+  box-shadow:0 0 0 5px var(--card),0 0 0 7px var(--gold),0 20px 30px -10px rgba(30,15,5,.5)}
+.card h3{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:28px;margin:16px 0 0;line-height:1.25}
+.yr{display:inline-block;font-family:'Reem Kufi',sans-serif;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 12px;margin:4px 0 10px}
+.tag{display:block;font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:15px;color:var(--red);margin-bottom:4px}
+.card p{margin:0;font-size:17.5px;line-height:1.75;text-wrap:pretty}
+.card p mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--gold) 40%,transparent) 0);color:inherit;padding:0 2px}
+
+/* key idea strip */
+.idea{margin:34px auto 6px;max-width:720px;text-align:center;border-block:2px solid var(--ink);padding:14px 10px;position:relative}
+.idea::before,.idea::after{content:"";position:absolute;inset-inline:0;height:2px;background:var(--ink);opacity:.45}
+.idea::before{top:4px}.idea::after{bottom:4px}
+.idea p{margin:0;font-size:clamp(18px,3vw,22px)}
+.idea b{font-family:'Aref Ruqaa',serif;color:var(--red);font-size:1.15em}
+
+.by{text-align:center;color:var(--soft);font-size:16px;margin:22px 0 4px}
+.by strong{color:var(--ink);font-weight:700}
+
+/* reveal on scroll (only when JS runs) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .tl .rv:nth-child(2){transition-delay:.15s}
+.js .tl .rv:nth-child(3){transition-delay:.3s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <svg class="meander" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="mk" width="24" height="22" patternUnits="userSpaceOnUse"><path d="M0 20 H20 V4 H6 V14 H14 V9" fill="none" stroke="currentColor" stroke-width="2.2"/></pattern></defs><rect width="240" height="22" fill="url(#mk)"/></svg>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="mk" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M0 18 H20 V3 H6 V13 H14 V8" fill="none" stroke="currentColor" stroke-width="2.1"/></pattern>
+  </defs>
+</svg>
+
+<main class="page">
+<div class="sheet">
+
+  <svg class="meander" aria-hidden="true"><rect width="100%" height="20" fill="url(#mk)"/></svg>
+
+  <!-- pediment with orbiting atom -->
+  <svg class="ped" viewBox="0 0 560 190" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-linejoin="round">
+      <path d="M20 176 L280 22 L540 176 Z" stroke-width="3"/>
+      <path d="M48 168 L280 34 L512 168 Z" stroke-width="1.4" opacity=".6"/>
+      <line x1="8" y1="182" x2="552" y2="182" stroke-width="3"/>
+      <line x1="8" y1="188" x2="552" y2="188" stroke-width="1.4" opacity=".6"/>
+      <!-- small dentils -->
+      <g stroke-width="1.4" opacity=".55">
+        <path d="M110 168 v-8 M150 168 v-8 M410 168 v-8 M450 168 v-8"/>
+      </g>
+      <!-- laurel sprigs -->
+      <g stroke-width="1.6" opacity=".75" stroke-linecap="round">
+        <path d="M200 150 C 170 140, 150 128, 132 112"/>
+        <path d="M184 144 q-6 -12 2 -20 M166 136 q-6 -12 2 -20 M150 126 q-6 -12 2 -20 M184 144 q12 -2 16 6 M166 136 q12 -2 16 6 M150 126 q12 -2 16 6"/>
+        <path d="M360 150 C 390 140, 410 128, 428 112"/>
+        <path d="M376 144 q6 -12 -2 -20 M394 136 q6 -12 -2 -20 M410 126 q6 -12 -2 -20 M376 144 q-12 -2 -16 6 M394 136 q-12 -2 -16 6 M410 126 q-12 -2 -16 6"/>
+      </g>
+    </g>
+    <!-- atom: fixed orbits, electrons travel slowly along them -->
+    <g color="var(--red)">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <ellipse cx="280" cy="104" rx="62" ry="20"/>
+        <ellipse cx="280" cy="104" rx="62" ry="20" transform="rotate(60 280 104)"/>
+        <ellipse cx="280" cy="104" rx="62" ry="20" transform="rotate(-60 280 104)"/>
+      </g>
+      <path id="p1" d="M342 104 A62 20 0 1 1 218 104 A62 20 0 1 1 342 104" fill="none"/>
+      <circle r="5" fill="currentColor"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+      <g transform="rotate(60 280 104)"><circle r="5" fill="currentColor"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle></g>
+      <g transform="rotate(-60 280 104)"><circle r="5" fill="currentColor"><animateMotion dur="11s" begin="-6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle></g>
+      <circle class="nuc" cx="280" cy="104" r="10" fill="currentColor"/>
+      <circle cx="277" cy="101" r="3" fill="var(--card)" opacity=".6"/>
+    </g>
+  </svg>
+
+  <span class="eyebrow">كيمياء ١ · الفصل الأول: تركيب الذرة</span>
   <h1>الأفكار القديمة للمادة</h1>
-  <p class="sub">كيمياء ١ — الفصل الأول: تركيب الذرة</p>
-  <div class="frame">
-    <video src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  <p class="sub">رحلة فكرة الذرة من الفلاسفة الإغريق إلى العلم الحديث</p>
+
+  <div class="rule" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 1 L13 10 L10 19 L7 10 Z" fill="currentColor"/></svg></div>
+
+  <div class="stage rv">
+    <div class="col r" aria-hidden="true"><svg viewBox="0 0 30 400" preserveAspectRatio="none"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="26" height="12"/><rect x="5" y="14" width="20" height="372"/><path d="M10 18 V382 M15 18 V382 M20 18 V382" opacity=".55"/><rect x="2" y="386" width="26" height="12"/></g></svg></div>
+    <div class="col l" aria-hidden="true"><svg viewBox="0 0 30 400" preserveAspectRatio="none"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="26" height="12"/><rect x="5" y="14" width="20" height="372"/><path d="M10 18 V382 M15 18 V382 M20 18 V382" opacity=".55"/><rect x="2" y="386" width="26" height="12"/></g></svg></div>
+    <div class="frame" id="frame">
+      <video id="v" src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+    </div>
   </div>
-  <p class="note">رحلة فكرة الذرة عبر التاريخ</p>
-  <div class="sci">
-    <figure><img src="democritus.svg" alt="ديموقريطس"><figcaption>ديموقريطس<small>(٤٦٠ – ٣٧٠ ق.م)</small></figcaption></figure>
-    <figure><img src="aristotle.svg" alt="أرسطو"><figcaption>أرسطو<small>(٣٨٤ – ٣٢٢ ق.م)</small></figcaption></figure>
-    <figure><img src="dalton.svg" alt="جون دالتون"><figcaption>جون دالتون<small>(١٧٦٦ – ١٨٤٤ م)</small></figcaption></figure>
-  </div>
-  <svg class="meander" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true"><rect width="240" height="22" fill="url(#mk)"/></svg>
-  <p class="by">إعداد الطالب: عبدالحكيم العبدالكريم — الصف الأول الثانوي (١/٦)</p>
+  <p class="hint">اضغط <b>▶</b> للتشغيل · مدة الفيديو ٣ دقائق تقريبًا</p>
+
+  <h2 class="rv">ثلاثة علماء… ثلاث أفكار</h2>
+  <p class="sub rv">من قال إن المادة تتكون من ذرات؟ ومن رفض ذلك؟</p>
+
+  <section class="tl">
+    <article class="card rv" tabindex="0">
+      <div class="medal"><img src="democritus.svg" alt="تمثال ديموقريطس"></div>
+      <h3>ديموقريطس</h3>
+      <span class="yr">٤٦٠ – ٣٧٠ ق.م</span>
+      <span class="tag">صاحب فكرة الذرة</span>
+      <p>قال إن المادة تتكون من جسيمات صغيرة جدًا لا تنقسم، سمّاها <mark>«أتوموس»</mark> أي غير القابل للتجزئة.</p>
+    </article>
+    <article class="card rv" tabindex="0">
+      <div class="medal"><img src="aristotle.svg" alt="تمثال أرسطو"></div>
+      <h3>أرسطو</h3>
+      <span class="yr">٣٨٤ – ٣٢٢ ق.م</span>
+      <span class="tag">رفض فكرة الذرة</span>
+      <p>رأى أن المادة متصلة، وتتكون من <mark>أربعة عناصر</mark>: الماء والهواء والنار والتراب. فتأخر قبول فكرة الذرة قرونًا طويلة.</p>
+    </article>
+    <article class="card rv" tabindex="0">
+      <div class="medal"><img src="dalton.svg" alt="صورة جون دالتون"></div>
+      <h3>جون دالتون</h3>
+      <span class="yr">١٧٦٦ – ١٨٤٤ م</span>
+      <span class="tag">النظرية الذرية</span>
+      <p>أعاد فكرة الذرة بالتجربة: كل مادة تتكون من <mark>ذرات</mark>، وذرات العنصر الواحد متماثلة، وتتحد بنسب عددية بسيطة.</p>
+    </article>
+  </section>
+
+  <div class="idea rv"><p>الفكرة بدأت <b>تأمّلًا</b> عند الإغريق… وصارت <b>علمًا</b> مع دالتون</p></div>
+
+  <svg class="meander flip" style="margin-top:26px" aria-hidden="true"><rect width="100%" height="20" fill="url(#mk)"/></svg>
+  <p class="by">إعداد الطالب: <strong>عبدالحكيم العبدالكريم</strong> · الصف الأول الثانوي (١/٦)</p>
+
 </div>
+</main>
+
+<script>
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){var p=document.querySelector('.ped');p&&p.pauseAnimations&&p.pauseAnimations();}
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+  var v=document.getElementById('v'),f=document.getElementById('frame');
+  v.addEventListener('play',function(){f.classList.add('playing')});
+  v.addEventListener('pause',function(){f.classList.remove('playing')});
+  v.addEventListener('ended',function(){f.classList.remove('playing')});
+})();
+</script>
 </body>
 </html>
